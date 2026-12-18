@@ -1,0 +1,4 @@
+Sound effects from freesound.org, all released under CC0 1.0 (public domain).
+Trimmed and normalized by dev/sounds/build.mjs.
+
+https://freesound.org/s/162537/  50DriversWindowNT1a.wav by Chippy569

@@ -1,0 +1,9 @@
+# Archives and local leftovers
+*.rar
+*.zip
+*.log
+__pycache__/
+*.pyc
+*.blend1
+.DS_Store
+Thumbs.db
