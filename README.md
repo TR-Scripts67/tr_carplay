@@ -2,7 +2,7 @@
 
 A car stereo with a tunable equalizer and bass boost, and a boombox with the same stereo in it. Everyone near the car
 hears it: clear inside, muffled outside, louder through an open door or trunk, and higher and lower in pitch as it
-drives by. Needs OneSync and tr_core.
+drives by. Needs OneSync and tr_core 1.9.0 or newer. [Docs](https://docs.tr-scripts.com/tr_carplay)
 
 - **F9** or `/carplay` opens it from any seat (`passengers = false` keeps it to the driver).
 - The music goes down to `talkVolume` (30 %) while someone within 15 meters talks, and comes back when they stop. It

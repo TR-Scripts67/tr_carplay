@@ -6,7 +6,7 @@ use_experimental_fxv2_oal 'yes'
 name 'tr_carplay'
 author 'TR Scripts'
 description 'Vehicle sound system'
-version '0.1.0'
+version '1.0.0'
 
 shared_scripts {
     '@tr_core/init.lua',
