@@ -49,9 +49,8 @@ closest with a song on have a live picture from 12. It is bright enough to read 
 
 With `screen = 'window'` there is no screen and F9 opens the window. Bikes, boats and aircraft always do that.
 
-`client/dashes.lua` has the place for 649 of GTA's own cars, measured from their models by
-`dev/tools/carplay/dashes.ps1`. In any other car, add-on cars too, the first F9 has the player pick the place. The
-models are built by `props/display/build.py` (Blender) into `stream/display`.
+`client/dashes.lua` has the place for 649 of GTA's own cars. In any other car, add-on cars too, the first F9 has the
+player pick the place.
 
 ## The boombox
 
@@ -67,8 +66,7 @@ away when they get in a car, swim, draw a weapon, go down or no longer have the 
   someone picks it up.
 
 Add the item from `install/ox_inventory/items.lua` or `install/qb-inventory/items.lua`, copy `install/images/boombox.png`
-to the inventory's images and restart the server. The item's name is `boomboxItem` in the config. The model is built by
-`props/boombox/build.py` and the animations by `props/boombox/anim.py` (Blender) into `stream/boombox`.
+to the inventory's images and restart the server. The item's name is `boomboxItem` in the config.
 
 ## Weekly Wrapped
 
@@ -115,21 +113,3 @@ still play, without the equalizer. Videos whose owner doesn't allow embedding wo
 its sound is not something YouTube's terms for developers allow.
 
 A host in `audioHosts` has to send CORS headers, or the sound can't be shaped.
-
-## Working on it
-
-The page's source is `dev/carplay-web`. From `dev/`:
-
-```
-npm run dev:carplay       # browser preview at http://localhost:5188, with the server faked
-npm run build:carplay     # rebuild tr_carplay/web/dist
-npm test -- tr_carplay
-```
-
-A normal browser plays YouTube links without the equalizer. To try it, start Chrome with a separate `--user-data-dir`
-and `--disable-web-security --disable-site-isolation-trials`.
-
-At `?screen=1` the preview is the page on the car's screen, which stays empty until it is sent something to show.
-
-The preview has a made-up last week for the Weekly Wrapped. F9 opens the stereo. With it closed, 1 puts you in the car,
-2 behind it, 3 behind it with a door open, and 4 has someone talk. 5 is a boombox in your hand and 6 one on the ground. 
