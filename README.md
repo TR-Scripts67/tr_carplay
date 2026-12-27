@@ -52,6 +52,19 @@ With `screen = 'window'` there is no screen and F9 opens the window. Bikes, boat
 `client/dashes.lua` has the place for 649 of GTA's own cars. In any other car, add-on cars too, the first F9 has the
 player pick the place.
 
+## CarPlay as an item
+
+By default every car has CarPlay. With `needItem = true` in the config, a car only has it once a player has installed it:
+
+- The driver uses the `carplay` item in the car. The item is taken and the screen goes on the dash.
+- Without it F9 says there is no CarPlay in the car. This goes for bikes, boats and aircraft too.
+- The driver takes it out again in the Settings app, with Remove CarPlay. The music stops and they get the item back. It can be
+  stolen this way.
+- It is kept by plate, through the garage and restarts. A car that gets another plate has lost it, and one installed in a
+  car nobody owns is gone when that car despawns.
+
+Add the item and its image as for the boombox below. Its name is `carplayItem` in the config.
+
 ## The boombox
 
 Using the `boombox` item takes it in the player's hand, and using it again puts it away, which turns it off. It also goes
@@ -65,7 +78,7 @@ away when they get in a car, swim, draw a weapon, go down or no longer have the 
 - A boombox on the ground is no longer in anyone's inventory. It stays there through restarts, switched off, until
   someone picks it up.
 
-Add the item from `install/ox_inventory/items.lua` or `install/qb-inventory/items.lua`, copy `install/images/boombox.png`
+Add the item from `install/ox_inventory/items.lua` or `install/qb-inventory/items.lua`, copy the images in `install/images`
 to the inventory's images and restart the server. The item's name is `boomboxItem` in the config.
 
 ## Weekly Wrapped

@@ -6,7 +6,7 @@ use_experimental_fxv2_oal 'yes'
 name 'tr_carplay'
 author 'TR Scripts'
 description 'Vehicle sound system'
-version '1.0.0'
+version '1.0.1'
 
 shared_scripts {
     '@tr_core/init.lua',
@@ -17,6 +17,7 @@ server_scripts {
     'server/main.lua',
     'server/boombox.lua',
     'server/car.lua',
+    'server/install.lua',
 }
 client_scripts {
     'client/props.lua',
@@ -24,6 +25,7 @@ client_scripts {
     'client/screen.lua',
     'client/place.lua',
     'client/car.lua',
+    'client/install.lua',
     'client/maps.lua',
     'client/main.lua',
     'client/boombox.lua',

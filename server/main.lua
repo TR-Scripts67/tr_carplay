@@ -1,3 +1,5 @@
+Stereo = {}
+
 local radios = {} -- by the car's entity, or the id of the boombox (server/boombox.lua)
 local revision = 0
 local MAX_NEXT = 50
@@ -110,7 +112,12 @@ local function findStereo(src, id, action)
     local car = GetVehiclePedIsIn(ped, false)
     if car == 0 or NetworkGetNetworkIdFromEntity(car) ~= id then return nil, 'seat' end
     if not Config.passengers and GetPedInVehicleSeat(car, -1) ~= ped then return nil, 'driver' end
+    if not Install.has(car) then return nil, 'notInstalled' end
     return car
+end
+
+function Stereo.off(stereo)
+    radios[stereo] = nil
 end
 
 ---A song put on counts for Popular. Starting the same one over and over counts once, so nobody lifts a song alone.
@@ -231,7 +238,7 @@ TR.callback.register('tr_carplay:off', function(src, id)
     local stereo, problem = findStereo(src, id, 'off')
     if not stereo then return false, problem end
     if not radios[stereo] then return false, 'silent' end
-    radios[stereo] = nil
+    Stereo.off(stereo)
     return true
 end, { rateLimit = { max = 3, window = 1000 }, schema = { stereoId } })
 

@@ -9,6 +9,7 @@ TR.callback.register('tr_carplay:car', function(src, id, action, place, on)
     local ped = GetPlayerPed(src)
     local car = ped ~= 0 and GetVehiclePedIsIn(ped, false) or 0
     if car == 0 or NetworkGetNetworkIdFromEntity(car) ~= id then return false, 'seat' end
+    if not Install.has(car) then return false, 'notInstalled' end
     if action == 'door' and place == '' or action == 'window' and not WINDOWS[place] then return false end
     local seat
     for index in pairs(SEATS) do

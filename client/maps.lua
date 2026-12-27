@@ -201,8 +201,8 @@ CreateThread(function()
     local lookAt, pageAt = 0, 0
     while true do
         local car = GetVehiclePedIsIn(PlayerPedId(), false)
-        if car == 0 then
-            -- On foot the game gives no route; the page shows none.
+        if car == 0 or not Install.has(car) then
+            -- On foot the game gives no route, and a car without CarPlay shows none.
             if route then setRoute(nil) end
             Wait(LOOK)
         else

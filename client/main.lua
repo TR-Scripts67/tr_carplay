@@ -16,7 +16,7 @@ local function send(action, data)
     SendNUIMessage({ action = action, data = data })
 end
 
-local function close()
+function Stereo.close()
     if not opened then return end
     opened = nil
     SetNuiFocus(false, false)
@@ -42,6 +42,7 @@ local function ownCar()
     local id = vehicleId(car)
     if not id then return notify('seat') end
     if not Config.passengers and GetPedInVehicleSeat(car, -1) ~= ped then return notify('driver') end
+    if not Install.has(car) then return notify('notInstalled') end
     return car, id
 end
 
@@ -121,13 +122,13 @@ function Stereo.open(id, car, app)
     send('open', {
         id = id, dash = dash, metric = ShouldUseMetricMeasurements(), labels = TR.locale.section('ui'), volume = Config.volume,
         talkVolume = Config.talkVolume, screens = Config.screen == 'dash', hosts = Config.audioHosts,
-        carplay = carplay, app = app, movable = car and Screen.fits(car), openKey = TR.ui.keyOf(Config.command, Config.key),
-        version = GetResourceMetadata(GetCurrentResourceName(), 'version', 0),
+        carplay = carplay, app = app, movable = car and Screen.fits(car), removable = car and Install.removable(car),
+        openKey = TR.ui.keyOf(Config.command, Config.key), version = GetResourceMetadata(GetCurrentResourceName(), 'version', 0),
     })
 end
 
 RegisterCommand(Config.command, function()
-    if opened then return close() end
+    if opened then return Stereo.close() end
     if IsNuiFocused() or Place.busy() or Boombox.busy() then return end
     local boombox = Boombox.carried()
     if boombox then return Stereo.open(boombox) end
@@ -165,7 +166,7 @@ RegisterCommand(Config.muteCommand, function()
 end, false)
 
 RegisterNUICallback('close', function(_, cb)
-    close()
+    Stereo.close()
     cb(true)
 end)
 
@@ -186,7 +187,7 @@ RegisterNUICallback('move', function(_, cb)
     cb(true)
     local car, id = ownCar()
     if not car or not Screen.fits(car) or Place.busy() then return end
-    close()
+    Stereo.close()
     CreateThread(function()
         if Place.pick(car) then Screen.leave() end
         if GetVehiclePedIsIn(PlayerPedId(), false) == car then Stereo.open(id, car, 'settings') end
@@ -323,7 +324,7 @@ CreateThread(function()
         if active then
             local ped, now = PlayerPedId(), GetGameTimer()
             local current = GetVehiclePedIsIn(ped, false)
-            if opened and (not inReach(opened) or IsEntityDead(ped)) then close() end
+            if opened and (not inReach(opened) or IsEntityDead(ped)) then Stereo.close() end
             if opened and carplay then
                 local time, fuel = clockText(), carplay.fuel
                 if now - fuelAt >= FUEL_MS then fuelAt, fuel = now, fuelOf(current) end
@@ -357,5 +358,5 @@ CreateThread(function()
 end)
 
 AddEventHandler('onResourceStop', function(name)
-    if name == GetCurrentResourceName() then close() end
+    if name == GetCurrentResourceName() then Stereo.close() end
 end)
